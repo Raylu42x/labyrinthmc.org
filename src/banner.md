@@ -3,5 +3,4 @@ enabled: true
 id: 26.2_and_2026-06-18
 permalink: false
 ---
-**The server IP has moved.** See the [Join](/join/) page for the address.
-**Updated To 26.3**
+The server is in progress of being updated to Java 26.4 and Bedrock 26.70
