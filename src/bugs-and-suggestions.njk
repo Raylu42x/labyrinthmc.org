@@ -1,146 +1,28 @@
 ---
+shot: end
 layout: base.njk
-title: Bugs & Suggestions
+title: Report a problem
+script: community
+description: Report a bug or a problem on LabyrinthMC.
 ---
+<h1>Report a problem</h1>
+<p class="lede">Found a bug, something broken, or someone causing trouble? Tell us here and it goes straight to the admins. Got an idea for something new? Put it on the <a href="/ideas/">ideas board</a> so others can vote for it.</p>
 
-<div class="form-page">
-  <h1>Bugs &amp; Suggestions</h1>
-  <p class="form-intro">Found a bug or have an idea? Fill out the form below, or contact <strong>Bennett</strong> (admin) directly at <a href="mailto:admin@labyrinthmc.org">admin@labyrinthmc.org</a>.</p>
-
-  <form
-    class="feedback-form"
-    action="https://formspree.io/f/mzdjzzwy"
-    method="POST"
-    novalidate
-    id="feedback-form"
-  >
-
-    <!-- Name -->
-    <div class="form-group" id="group-name">
-      <label for="name">Name <span class="required-star" aria-hidden="true">*</span></label>
-      <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name">
-      <span class="error-msg" id="name-error">Please enter your name.</span>
-    </div>
-
-    <!-- Contact: username or email (at least one) -->
-    <fieldset class="contact-fieldset" id="group-contact">
-      <legend>
-        Contact <span class="required-star" aria-hidden="true">*</span>
-        <span class="legend-note">At least one is required</span>
-      </legend>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="username">Minecraft Username</label>
-          <input type="text" id="username" name="username" placeholder="e.g. Steve">
-        </div>
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
-          <span class="hint">Only used to follow up if needed.</span>
-        </div>
-      </div>
-      <span class="error-msg" id="contact-error">Please provide a Minecraft username or email address.</span>
-    </fieldset>
-
-    <!-- Type -->
-    <div class="form-group" id="group-type">
-      <label for="type">Type <span class="required-star" aria-hidden="true">*</span></label>
-      <select id="type" name="type">
-        <option value="" disabled selected>Select a type…</option>
-        <option value="bug">Bug Report</option>
-        <option value="suggestion">Suggestion</option>
-        <option value="other">Other</option>
-      </select>
-      <span class="error-msg" id="type-error">Please select a type.</span>
-    </div>
-
-    <!-- Subject -->
-    <div class="form-group" id="group-subject">
-      <label for="subject">Subject <span class="required-star" aria-hidden="true">*</span></label>
-      <input type="text" id="subject" name="subject" placeholder="Brief summary">
-      <span class="error-msg" id="subject-error">Please enter a subject.</span>
-    </div>
-
-    <!-- Description -->
-    <div class="form-group" id="group-description">
-      <label for="description">Description <span class="required-star" aria-hidden="true">*</span></label>
-      <textarea id="description" name="description" placeholder="Describe the bug or suggestion in detail. For bugs, include steps to reproduce if possible."></textarea>
-      <span class="error-msg" id="description-error">Please enter a description.</span>
-    </div>
-
-    <p class="required-note"><span class="required-star" aria-hidden="true">*</span> Required</p>
-
-    <button type="submit" class="btn-submit">Submit</button>
-  </form>
-</div>
-
-<script>
-  const form = document.getElementById('feedback-form');
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    let valid = true;
-
-    // Name (required)
-    const nameVal = form.name.value.trim();
-    form.name.classList.toggle('error', !nameVal);
-    document.getElementById('name-error').classList.toggle('visible', !nameVal);
-    if (!nameVal) valid = false;
-
-    // Contact: username or email (at least one required)
-    const emailVal = form.email.value.trim();
-    const usernameVal = form.username.value.trim();
-    const hasContact = usernameVal || emailVal;
-    document.getElementById('contact-error').classList.toggle('visible', !hasContact);
-    form.username.classList.toggle('error', !hasContact);
-    form.email.classList.toggle('error', !hasContact);
-    if (!hasContact) valid = false;
-
-    // Email format check if provided
-    if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-      form.email.classList.add('error');
-      valid = false;
-    }
-
-    // Type, Subject, Description (required)
-    [
-      [form.type,        'type-error',        'Please select a type.'],
-      [form.subject,     'subject-error',     'Please enter a subject.'],
-      [form.description, 'description-error', 'Please enter a description.'],
-    ].forEach(([field, errorId]) => {
-      const empty = !field.value.trim();
-      field.classList.toggle('error', empty);
-      document.getElementById(errorId).classList.toggle('visible', empty);
-      if (empty) valid = false;
-    });
-
-    if (valid) form.submit();
-  });
-
-  // Live clear: name
-  form.name.addEventListener('input', () => {
-    const ok = form.name.value.trim();
-    form.name.classList.toggle('error', !ok);
-    document.getElementById('name-error').classList.toggle('visible', !ok);
-  });
-
-  // Live clear: contact
-  ['username', 'email'].forEach(f => {
-    form[f].addEventListener('input', () => {
-      const ok = form.username.value.trim() || form.email.value.trim();
-      document.getElementById('contact-error').classList.toggle('visible', !ok);
-      form.username.classList.toggle('error', !ok);
-      form.email.classList.toggle('error', !ok);
-    });
-  });
-
-  // Live clear: other fields
-  ['type', 'subject', 'description'].forEach(f => {
-    form[f].addEventListener('input', () => {
-      const ok = form[f].value.trim();
-      form[f].classList.toggle('error', !ok);
-      document.getElementById(`${f}-error`).classList.toggle('visible', !ok);
-    });
-  });
-</script>
+<form class="report-form" data-report novalidate>
+  <fieldset class="kind-pick">
+    <legend>What is it?</legend>
+    <label><input type="radio" name="kind" value="bug" checked> 🐛 A bug</label>
+    <label><input type="radio" name="kind" value="player"> 🙋 A player problem</label>
+    <label><input type="radio" name="kind" value="suggestion"> 💡 A suggestion</label>
+    <label><input type="radio" name="kind" value="other"> ✉ Something else</label>
+  </fieldset>
+  <div class="form-row">
+    <label>Your name <input name="name" maxlength="60" autocomplete="nickname" placeholder="First name is fine"></label>
+    <label>Minecraft name <input name="mc" maxlength="30" placeholder="e.g. Steve" data-mc></label>
+  </div>
+  <label><span>Email for a reply <span class="muted">(optional, a parent's is fine)</span></span><input type="email" name="email" maxlength="120" autocomplete="email"></label>
+  <label>What happened? <textarea name="body" rows="6" maxlength="4000" required placeholder="Where were you, what did you do, and what went wrong?"></textarea></label>
+  <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+  <div class="form-foot"><button class="btn btn-primary" type="submit">Send</button><span class="form-msg" data-msg></span></div>
+</form>
+<p class="muted">You can also email <a href="mailto:admin@labyrinthmc.org">admin@labyrinthmc.org</a>.</p>

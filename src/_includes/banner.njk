@@ -1,7 +1,8 @@
 {% if banner.enabled and banner.html %}
-<div id="site-banner" class="site-banner" data-banner-id="{{ banner.id }}">
-  <div class="site-banner-inner">
-    <span>{{ banner.html | safe }}</span>
+<div id="site-banner" class="site-banner" data-banner-id="{{ banner.id }}" hidden>
+  <div class="wrap site-banner-inner">
+    <span class="site-banner-icon" aria-hidden="true">!</span>
+    <span class="site-banner-text">{{ banner.html | safe }}</span>
     <button class="site-banner-dismiss" aria-label="Dismiss announcement">&#x2715;</button>
   </div>
 </div>

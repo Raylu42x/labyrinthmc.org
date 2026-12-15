@@ -1,50 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ title }} | LMC Kervian</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set pageTitle = (title + " | " + site.name) if (title and title != "Home") else (site.name + " — Minecraft server") %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ description or site.tagline }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ description or site.tagline }}">
+  <meta property="og:image" content="{{ site.url }}/media/world/hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f1a14">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css?v={{ buildTime }}">
+  <script>
+    // theme before paint: saved choice, else the OS setting
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="module" src="/assets/js/site.js?v={{ buildTime }}"></script>
+  {% if script %}<script type="module" src="/assets/js/{{ script }}.js?v={{ buildTime }}"></script>{% endif %}
+  {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 </head>
-<body>
+<body class="{{ bodyClass or ('page-home' if page.url == '/' else 'page') }}">
+  <a class="skip" href="#main">Skip to content</a>
   {% include "header.njk" %}
   {% include "banner.njk" %}
 
-  <main>
-    {{ content | safe }}
+  {% if page.url == "/" or fullBleed %}
+  <main id="main">{{ content | safe }}</main>
+  {% else %}
+  <div class="page-band" aria-hidden="true">
+    <img eleventy:ignore src="/media/world/{{ shot or 'hero' }}.jpg" alt="" loading="eager" fetchpriority="high">
+  </div>
+  <main id="main" class="page-main">
+    <article class="prose card">{{ content | safe }}</article>
   </main>
+  {% endif %}
 
   {% include "footer.njk" %}
-
-  <script>
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-    hamburger.addEventListener('click', () => {
-      const expanded = hamburger.getAttribute('aria-expanded') === 'true';
-      hamburger.setAttribute('aria-expanded', String(!expanded));
-      hamburger.classList.toggle('active');
-      navLinks.classList.toggle('active');
-    });
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.setAttribute('aria-expanded', 'false');
-        hamburger.classList.remove('active');
-        navLinks.classList.remove('active');
-      });
-    });
-
-    const banner = document.getElementById('site-banner');
-    if (banner) {
-      const id = banner.dataset.bannerId;
-      if (localStorage.getItem('banner-dismissed') === id) {
-        banner.remove();
-      } else {
-        banner.querySelector('.site-banner-dismiss').addEventListener('click', () => {
-          localStorage.setItem('banner-dismissed', id);
-          banner.remove();
-        });
-      }
-    }
-  </script>
 </body>
 </html>

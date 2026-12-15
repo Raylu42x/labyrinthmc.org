@@ -1,24 +1,182 @@
 ---
 layout: base.njk
 title: Home
+description: LabyrinthMC is the Labyrinth homeschool co-op's Minecraft server. Java and Bedrock, survival, creative, parkour and PvP.
+script: community
 ---
 
-<div class="home-hero">
-  <h1>Welcome to LMC</h1>
-  <p>The official page for the Labyrinth Minecraft Server.</p>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media" aria-hidden="true">
+    <img eleventy:ignore src="/media/world/hero.jpg" alt="" fetchpriority="high">
+  </div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow reveal"><span class="dot" data-live-dot></span> <span data-live-hero>Labyrinth co-op Minecraft server</span></p>
+    <h1 id="hero-title" class="hero-title reveal">Labyrinth<span>MC</span></h1>
+    <p class="hero-lede reveal">Survival, creative, parkour and PvP for the Labyrinth homeschool co-op. Play on <strong>Java</strong> or <strong>Bedrock</strong> (phone, tablet, PC).</p>
 
-  <nav class="home-nav" aria-label="Site pages">
-    <p>PVP Is On See the details page <a href="/survivalpvp/">Here</a></p>
-    <p> </p>
-    <a href="/join/">Join</a>
-    <a href="/commands/">Commands</a>
-    <a href="/rules/">Rules</a>
-    <a href="/map/">Map</a>
-    <a href="/worlds/">Worlds</a>
-    <a href="/staff/">Staff</a>
-    <a href="/claims/">Claims</a>
-    <a href="/gallery/">Gallery</a>
-    <a href="/status/">Status</a>
-    <a href="/bugs-and-suggestions/">Bugs &amp; Suggestions</a>
-  </nav>
-</div>
+    <div class="address-cards reveal">
+      <div class="address">
+        <span class="address-label">Java</span>
+        <code>{{ site.java.address }}</code>
+        <button class="copy" data-copy="{{ site.java.address }}" aria-label="Copy Java address">Copy</button>
+      </div>
+      <div class="address">
+        <span class="address-label">Bedrock</span>
+        <code>{{ site.bedrock.address }}<span class="port">:{{ site.bedrock.port }}</span></code>
+        <button class="copy" data-copy="{{ site.bedrock.address }}" aria-label="Copy Bedrock address">Copy</button>
+      </div>
+    </div>
+
+    <div class="hero-cta reveal">
+      <a class="btn btn-primary" href="/join/">How to join</a>
+      <a class="btn btn-ghost" href="{{ site.mapUrl }}">Open the live map</a>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#live" aria-label="Scroll down"><span></span></a>
+</section>
+
+<section class="section live" id="live" aria-labelledby="live-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Right now</p>
+      <h2 id="live-title">Server status</h2>
+    </div>
+    <div class="live-grid" data-live-root>
+      <div class="stat card"><span class="stat-label">Status</span><span class="stat-value" data-live="state">—</span></div>
+      <div class="stat card"><span class="stat-label">Players online</span><span class="stat-value" data-live="online">—</span></div>
+      <div class="stat card"><span class="stat-label">Version</span><span class="stat-value" data-live="version">—</span></div>
+      <div class="stat card"><span class="stat-label">Performance</span><span class="stat-value" data-live="tps">—</span></div>
+      <div class="players card">
+        <span class="stat-label">Who's on</span>
+        <ul class="player-list" data-live="players"><li class="muted">Loading…</li></ul>
+      </div>
+    </div>
+    <p class="live-updated muted" data-live="updated"></p>
+  </div>
+</section>
+
+<section class="section community" aria-labelledby="community-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">What's new</p>
+      <h2 id="community-title">News and ideas</h2>
+    </div>
+    <div class="community-grid">
+      <div class="card community-card reveal">
+        <h3>Latest news</h3>
+        <div data-news-teaser><p class="muted">Loading…</p></div>
+        <a class="link-arrow" href="/news/">All news</a>
+      </div>
+      <div class="card community-card reveal">
+        <h3>Top ideas</h3>
+        <ol class="board" data-ideas-teaser><li class="muted">Loading…</li></ol>
+        <a class="link-arrow" href="/ideas/">Vote or add an idea</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section worlds" aria-labelledby="worlds-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Explore</p>
+      <h2 id="worlds-title">Worlds</h2>
+      <p class="muted">Every world is reachable from the Rainbow Hub. Type <code>/hub</code> to get there.</p>
+    </div>
+    <div class="world-grid">
+      {% for w in worlds %}
+      <article class="world-card reveal">
+        <div class="world-img">
+          <img eleventy:ignore src="/media/world/{{ w.shot }}.jpg" alt="{{ w.name }} on LabyrinthMC" loading="lazy">
+          <span class="tag">{{ w.kind }}</span>
+        </div>
+        <div class="world-body">
+          <h3>{{ w.name }}</h3>
+          <p>{{ w.blurb }}</p>
+          <div class="world-foot">
+            {% if w.warp.startsWith("/") %}<button class="chip" data-copy="{{ w.warp }}" title="Copy command"><code>{{ w.warp }}</code></button>{% else %}<span class="chip">{{ w.warp }}</span>{% endif %}
+            {% if w.map %}<a class="link-arrow" href="{{ site.mapUrl }}/#{{ w.map }}">See it on the map</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section games" aria-labelledby="games-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Play</p>
+      <h2 id="games-title">Things to do</h2>
+    </div>
+    <div class="game-grid">
+      <article class="game card reveal">
+        <div class="game-icon" aria-hidden="true">⛰</div>
+        <h3>Parkour</h3>
+        <p>Spiral tower and Biome Run courses. Fastest times so far:</p>
+        <ol class="board" data-live="parkour"><li class="muted">Loading records…</li></ol>
+      </article>
+      <article class="game card reveal">
+        <div class="game-icon" aria-hidden="true">⚔</div>
+        <h3>PvP <span class="badge">New world coming</span></h3>
+        <p>Hunger Games with shrinking borders and loot chests, a free-for-all arena and 1v1 duels, all in their own world. Survival PvP is on outside the safe zones.</p>
+        <a class="link-arrow" href="/news/">PvP news</a>
+      </article>
+      <article class="game card reveal">
+        <div class="game-icon" aria-hidden="true">⛏</div>
+        <h3>Jobs</h3>
+        <p>Get paid for mining, farming, building and more with <code>/jobs</code>. Top earners:</p>
+        <ol class="board" data-live="jobs"><li class="muted">Loading…</li></ol>
+      </article>
+      <article class="game card reveal">
+        <div class="game-icon" aria-hidden="true">⛨</div>
+        <h3>Claims</h3>
+        <p>Protect your base with a golden shovel. Nobody can break, build or open chests in your claim unless you trust them.</p>
+        <a class="link-arrow" href="/claims/">Claims guide</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section map-cta" aria-labelledby="map-title">
+  <div class="wrap map-cta-inner card">
+    <div class="map-cta-img"><img eleventy:ignore src="/media/world/hub.jpg" alt="The Rainbow Hub on the 3D map" loading="lazy"></div>
+    <div class="map-cta-body">
+      <p class="kicker">3D map</p>
+      <h2 id="map-title">Fly around the whole server</h2>
+      <p>Every world in full detail, updated as people build. See who's online, find warps, parkour courses, portals and claims.</p>
+      <a class="btn btn-primary" href="{{ site.mapUrl }}">Open the map</a>
+    </div>
+  </div>
+</section>
+
+{% set photos = gallery | head(8) %}
+<section class="section gallery-strip" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Gallery</p>
+      <h2 id="gallery-title">Built by players</h2>
+    </div>
+    <div class="strip">
+      {% for photo in photos %}
+      <a class="strip-item" href="/gallery/#photo-{{ loop.index0 }}"><img src="{{ photo.src }}" alt="{{ photo.alt }}" sizes="(min-width: 900px) 25vw, 50vw"></a>
+      {% endfor %}
+    </div>
+    <p><a class="link-arrow" href="/gallery/">See all photos</a></p>
+  </div>
+</section>
+
+<section class="section join-steps" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">New here?</p>
+      <h2 id="steps-title">Join in three steps</h2>
+    </div>
+    <ol class="steps">
+      <li class="card reveal"><span class="step-n">1</span><h3>Get whitelisted</h3><p>Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or find Bennett at Labyrinth with your Minecraft name.</p></li>
+      <li class="card reveal"><span class="step-n">2</span><h3>Add the server</h3><p>Java: <code>{{ site.java.address }}</code>. Bedrock: <code>{{ site.bedrock.address }}</code> port <code>{{ site.bedrock.port }}</code>.</p></li>
+      <li class="card reveal"><span class="step-n">3</span><h3>Read the rules</h3><p>Be kind, don't grief, don't steal. <a href="/rules/">All the rules</a> fit on one page.</p></li>
+    </ol>
+  </div>
+</section>

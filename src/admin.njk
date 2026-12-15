@@ -1,0 +1,74 @@
+---
+layout: base.njk
+title: Admin
+bodyClass: page page-admin
+fullBleed: true
+noindex: true
+script: admin
+eleventyExcludeFromCollections: true
+---
+<div class="wrap admin-wrap">
+  <section class="admin-login card" data-login hidden>
+    <h1>Site admin</h1>
+    <p class="muted">Sign in with your password and the 6-digit code from your authenticator app.</p>
+    <form data-login-form>
+      <label>Name <input name="name" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <label>Authenticator code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required></label>
+      <div class="form-foot"><button class="btn btn-primary" type="submit">Sign in</button><span class="form-msg" data-msg></span></div>
+    </form>
+  </section>
+
+  <section class="admin-app" data-app hidden>
+    <header class="admin-head">
+      <h1>Site admin</h1>
+      <div class="admin-who"><span data-who></span> <button class="btn btn-ghost btn-sm" data-logout>Sign out</button></div>
+    </header>
+    <nav class="chips admin-tabs" data-tabs>
+      <button class="chip on" data-tab="news">News</button>
+      <button class="chip" data-tab="ideas">Ideas <span class="count" data-count="ideas"></span></button>
+      <button class="chip" data-tab="reports">Reports <span class="count" data-count="reports"></span></button>
+      <button class="chip" data-tab="pages">Pages</button>
+      <button class="chip" data-tab="gallery">Gallery</button>
+    </nav>
+    <p class="build-line muted" data-build></p>
+
+    <div class="admin-panel" data-panel="news">
+      <form class="card admin-form" data-news-form>
+        <h2 data-news-heading>New post</h2>
+        <input type="hidden" name="id">
+        <label>Title <input name="title" maxlength="120" required></label>
+        <label>Text <span class="muted">(Markdown: **bold**, - lists, [links](https://…))</span><textarea name="body" rows="8"></textarea></label>
+        <div class="checks-row">
+          <label><input type="checkbox" name="published" checked> Published</label>
+          <label><input type="checkbox" name="pinned"> Pinned to the top</label>
+          <label><input type="checkbox" name="in_game" checked> Show on the hub board</label>
+        </div>
+        <div class="form-foot"><button class="btn btn-primary" type="submit">Save post</button><button class="btn btn-ghost" type="button" data-news-new>New post</button><span class="form-msg" data-msg></span></div>
+      </form>
+      <ul class="admin-list" data-news-list></ul>
+    </div>
+
+    <div class="admin-panel" data-panel="ideas" hidden><ul class="admin-list" data-ideas-list></ul></div>
+    <div class="admin-panel" data-panel="reports" hidden><ul class="admin-list" data-reports-list></ul></div>
+
+    <div class="admin-panel" data-panel="pages" hidden>
+      <div class="card admin-form">
+        <label>Page <select data-page-pick></select></label>
+        <p class="muted small">Keep the block between the two <code>---</code> lines at the top. Below it is the page text in Markdown. The site rebuilds about a minute after you save.</p>
+        <textarea class="code-area" rows="22" data-page-text spellcheck="true"></textarea>
+        <div class="form-foot"><button class="btn btn-primary" data-page-save>Save page</button><a class="btn btn-ghost" data-page-view target="_blank" rel="noopener">View page</a><span class="form-msg" data-msg></span></div>
+      </div>
+    </div>
+
+    <div class="admin-panel" data-panel="gallery" hidden>
+      <form class="card admin-form" data-gallery-form>
+        <h2>Add a photo</h2>
+        <label>Picture (PNG or JPG, up to 20 MB) <input type="file" name="file" accept="image/png,image/jpeg,image/webp" required></label>
+        <label>Caption <input name="description" maxlength="200" placeholder="What is it, who built it?"></label>
+        <div class="form-foot"><button class="btn btn-primary" type="submit">Upload</button><span class="form-msg" data-msg></span></div>
+      </form>
+      <div class="admin-gallery" data-gallery-list></div>
+    </div>
+  </section>
+</div>

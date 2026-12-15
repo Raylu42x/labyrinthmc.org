@@ -1,17 +1,16 @@
 ---
 layout: base.njk
 title: Map
+bodyClass: page page-map
+shot: hub
+description: The live 3D map of every LabyrinthMC world.
 ---
 
 <div class="embed-page">
-  <h1>Map</h1>
-  <p>View the live server map below, or <a href="http://labyrinth.bh-games.com:8100/" target="_blank" rel="noopener">open it in a new tab</a>.</p>
-  <div class="map-embed">
-    <iframe
-      src="http://map.labyrinthmc.org/"
-      title="Server Map"
-      loading="lazy"
-      allowfullscreen
-    ></iframe>
+  <h1>Live map</h1>
+  <p class="muted">Drag to look around, scroll to zoom, and switch worlds in the menu. <a href="{{ site.mapUrl }}/#world:-60:70:-10:160:0.3:0.95:0:0:perspective" target="_blank" rel="noopener">Open full screen</a>.</p>
+  <div class="map-embed" data-map-guard>
+    <iframe src="{{ site.mapUrl }}/#world:-60:70:-10:160:0.3:0.95:0:0:perspective" title="LabyrinthMC 3D map" loading="lazy" allowfullscreen></iframe>
+    <button class="map-guard" type="button"><span>Click to explore the map</span><small>Scrolling the page won't move the map until you do</small></button>
   </div>
 </div>

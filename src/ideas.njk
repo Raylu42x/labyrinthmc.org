@@ -1,0 +1,28 @@
+---
+layout: base.njk
+title: Ideas
+shot: creative
+script: community
+description: Suggest things for the LabyrinthMC server and vote on what gets built next.
+---
+<h1>Ideas board</h1>
+<p class="lede">What should we add next? Suggest an idea, vote for the ones you like, and see what's planned. The top ideas also show on the board at the hub, and you can vote in-game with <code>/vote</code> and the idea number.</p>
+
+<div class="signin card-inset" data-signin><p class="muted">Loading…</p></div>
+
+<form class="idea-form card-inset" data-idea-form hidden>
+  <h2>Suggest an idea</h2>
+  <label>Idea <input name="title" maxlength="80" required placeholder="e.g. A boat racing track"></label>
+  <label><span>Details <span class="muted">(optional)</span></span><textarea name="body" maxlength="1000" rows="3" placeholder="What would it be like? Where would it go?"></textarea></label>
+  <div class="form-foot"><button class="btn btn-primary" type="submit">Send idea</button><span class="form-msg" data-msg></span></div>
+  <p class="muted small">An admin checks new ideas before they go on the board.</p>
+  <ul class="pending" data-pending></ul>
+</form>
+
+<div class="idea-tools">
+  <div class="chips" role="tablist" data-filter>
+    <button class="chip on" data-f="all">All</button><button class="chip" data-f="open">Open</button><button class="chip" data-f="planned">Planned</button><button class="chip" data-f="doing">Being built</button><button class="chip" data-f="done">Done</button>
+  </div>
+  <div class="chips" data-sort><button class="chip on" data-s="top">Top</button><button class="chip" data-s="new">Newest</button></div>
+</div>
+<ol class="ideas" data-ideas><li class="muted">Loading ideas…</li></ol>

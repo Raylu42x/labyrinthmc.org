@@ -1,69 +1,31 @@
 ---
 layout: base.njk
 title: Gallery
+bodyClass: page page-gallery
+shot: creative
+description: Screenshots of builds, worlds and minigames on LabyrinthMC.
 ---
 
-<div class="gallery-page">
-  <h1>Gallery</h1>
+<h1>Gallery</h1>
+<p class="muted">Builds, worlds and minigames from around the server. Click a photo to enlarge it, then use the arrow keys.</p>
 
-  <div class="gallery-grid">
-    {% for photo in gallery %}
-    <div class="gallery-card">
-      <button
-        class="gallery-img-link"
-        onclick="openLightbox('{{ photo.src }}', '{{ photo.description }}')"
-        aria-label="View {{ photo.description or photo.src }}"
-      >
-        <img
-          src="{{ photo.src }}"
-          alt="{{ photo.description or photo.src }}"
-          loading="lazy"
-        >
-      </button>
-      {% if photo.description %}
-      <p class="gallery-caption">{{ photo.description }}</p>
-      {% endif %}
-    </div>
-    {% endfor %}
-  </div>
+<div class="gallery-grid">
+  {% for photo in gallery %}
+  <figure class="gallery-card">
+    <button class="gallery-img-link" id="photo-{{ loop.index0 }}" data-caption="{{ photo.description }}" aria-label="Enlarge: {{ photo.description or 'photo' }}">
+      <img src="{{ photo.src }}" alt="{{ photo.alt }}" sizes="(min-width: 1200px) 400px, (min-width: 700px) 45vw, 92vw">
+    </button>
+    {% if photo.description %}<figcaption class="gallery-caption">{{ photo.description }}</figcaption>{% endif %}
+  </figure>
+  {% endfor %}
 </div>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Image viewer">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+  <button class="lightbox-nav prev" aria-label="Previous photo">&lsaquo;</button>
+  <button class="lightbox-nav next" aria-label="Next photo">&rsaquo;</button>
   <div class="lightbox-content">
-    <img id="lightbox-img" src="" alt="">
+    <img eleventy:ignore id="lightbox-img" src="data:," alt="">
     <p id="lightbox-caption" class="lightbox-caption"></p>
   </div>
 </div>
-
-<script>
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightbox-img');
-  const lbCaption = document.getElementById('lightbox-caption');
-
-  function openLightbox(src, description) {
-    lbImg.src = src;
-    lbImg.alt = description || '';
-    lbCaption.textContent = description || '';
-    lbCaption.hidden = !description;
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
-    lbImg.src = '';
-  }
-
-  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-
-  lightbox.addEventListener('click', e => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeLightbox();
-  });
-</script>

@@ -1,4 +1,5 @@
 ---
+shot: hub
 layout: base.njk
 title: Worlds
 ---

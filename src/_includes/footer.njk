@@ -1,3 +1,39 @@
-<footer>
-  <p>&copy; {{ year }} Bennett. &mdash; <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Licensed under CC BY-NC 4.0</a> <a href="mailto:admin@labyrinthmc.org">admin@labyrinthmc.org</a></p>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Labyrinth<b>MC</b></span></a>
+      <p class="muted">{{ site.tagline }}</p>
+    </div>
+    <div>
+      <h2 class="footer-h">Play</h2>
+      <ul>
+        <li><a href="/join/">How to join</a></li>
+        <li><a href="/worlds/">Worlds</a></li>
+        <li><a href="{{ site.mapUrl }}">Live map</a></li>
+        <li><a href="/news/">News</a></li>
+        <li><a href="/ideas/">Ideas board</a></li>
+        <li><a href="/status/">Server status</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Help</h2>
+      <ul>
+        <li><a href="/rules/">Rules</a></li>
+        <li><a href="/commands/">Commands</a></li>
+        <li><a href="/claims/">Claims guide</a></li>
+        <li><a href="/bugs-and-suggestions/">Report a problem</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Contact</h2>
+      <ul>
+        <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li><a href="/staff/">Staff</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>&copy; {{ year }} Bennett &middot; <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener">CC BY-NC 4.0</a></p>
+    <p class="muted">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  </div>
 </footer>

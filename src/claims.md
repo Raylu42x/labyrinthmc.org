@@ -1,4 +1,5 @@
 ---
+shot: survival
 layout: base.njk
 title: Claims
 ---

@@ -1,4 +1,5 @@
 ---
+shot: creative
 layout: base.njk
 title: Important Commands
 ---
