@@ -46,3 +46,7 @@ id: ip-move-2026-05
 - **Body** — the message content; supports markdown (bold, links, etc.).
 
 > `docs/` is the static site output — excluded from the documentation site via `.no-docs`.
+
+## License
+
+© 2026 Bennett. This site is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), the same license the page footer declares. See [LICENSE](LICENSE).
